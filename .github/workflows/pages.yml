@@ -65,6 +65,8 @@ jobs:
 
   deploy:
     needs: [docs, java]
+    outputs:
+      page_url: ${{ steps.publish.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -76,3 +78,32 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: publish
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check published homepage, lesson and project
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          page_file=$(mktemp)
+          trap 'rm -f "$page_file"' EXIT
+          base_url="${PAGE_URL%/}"
+
+          check_page() {
+            local path="$1"
+            local expected="$2"
+            curl --fail --silent --show-error --location \
+              --retry 6 --retry-all-errors --retry-delay 5 \
+              --connect-timeout 7 --max-time 13 \
+              --output "$page_file" "$base_url/$path"
+            grep -Fq "$expected" "$page_file"
+            echo "Verified $base_url/$path"
+          }
+
+          check_page "" "Java 全栈 30 天"
+          check_page "lessons/day-01.html" "采购系统启动"
+          check_page "project/" "采购申请系统"
