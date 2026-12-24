@@ -1,0 +1,19 @@
+:root {
+  --vp-c-brand-1: #136d60;
+  --vp-c-brand-2: #0e675a;
+  --vp-c-brand-3: #147668;
+  --vp-c-brand-soft: rgba(20, 118, 104, .13);
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, #caf0da, #f8dfae);
+  --vp-home-hero-image-filter: blur(55px);
+}
+.dark {
+  --vp-c-brand-1: #6bd7bf;
+  --vp-c-brand-2: #44bda2;
+  --vp-c-brand-3: #208674;
+  --vp-c-brand-soft: rgba(107, 215, 191, .14);
+}
+.VPHero .text { max-width: 18em; }
+.VPHero .tagline { max-width: 38em; }
+.VPHome .vp-doc { padding-bottom: 5rem; }
+.vp-doc table th { white-space: nowrap; }
