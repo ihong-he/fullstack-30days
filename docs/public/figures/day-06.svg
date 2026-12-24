@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 190" role="img" aria-labelledby="title desc">
+  <title id="title">调试与边界</title>
+  <desc id="desc">读取下标之前先核对合法区间。长度是 2，最右的合法位置是 1。</desc>
+  <rect width="694" height="190" rx="18" fill="#f8f8f3"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="36" font-size="20" font-weight="700" fill="#172e36">调试与边界</text>
+  <g><rect x="19" y="62" width="200" height="108" rx="14" fill="#e3f1eb"/><text x="119" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#236052">调用参数</text><text x="119" y="125" text-anchor="middle" font-size="16" fill="#243442">index = 2</text><text x="119" y="149" text-anchor="middle" font-size="16" fill="#243442">想取第三项</text></g>
+  <g><rect x="247" y="62" width="200" height="108" rx="14" fill="#ecedf8"/><text x="347" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#465486">检查允许区间</text><text x="347" y="125" text-anchor="middle" font-size="16" fill="#243442">长度为 2</text><text x="347" y="149" text-anchor="middle" font-size="16" fill="#243442">下标只有 0 和 1</text></g>
+  <g><rect x="475" y="62" width="200" height="108" rx="14" fill="#faf0db"/><text x="575" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#785916">明确报错</text><text x="575" y="125" text-anchor="middle" font-size="16" fill="#243442">说明下标超出范围</text><text x="575" y="149" text-anchor="middle" font-size="16" fill="#243442">数组保持原样</text></g>
+  </g>
+  <path d="M222 116h21m-7-6 7 6-7 6m215-6h21m-7-6 7 6-7 6" fill="none" stroke="#53676b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

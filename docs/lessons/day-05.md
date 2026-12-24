@@ -1,28 +1,55 @@
 # 第 5 天 · 字符串、金额与时间
 
-## 概念与示例
+**学完你能做什么**　能清理字符串、正确进行采购金额运算，并选用合适的 Java 时间类型。
 
-字符串用 `equals` 比较内容，`==` 在引用类型上比较是否指向同一对象。文本清洗可用 `strip`，多次拼接可用 `StringBuilder`。金额用十进制 `BigDecimal`，明确舍入规则。日历日期用 `LocalDate`，记录事件时用 `Instant` 表示时间点。
 
-```java
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.time.Instant;
+## 三个看起来很简单的字段
 
-BigDecimal price = new BigDecimal("19.95");
-BigDecimal subtotal = price.multiply(BigDecimal.valueOf(3));
-BigDecimal discounted = subtotal.multiply(new BigDecimal("0.90"))
-        .setScale(2, RoundingMode.HALF_UP);
-System.out.println(discounted); // 53.87
-System.out.println(Instant.parse("2026-12-24T02:00:00Z"));
-```
+页面收了物料名称、报价和到货日期。名称多了空格，金额要求保留两位，到货日期只关心哪天。同样是“字符串输入”，背后对应三个不同的业务概念。
 
-把 import 放文件顶部，把执行语句放进方法。比较金额的数值大小用 `compareTo`，因为 `equals` 同时比较小数位。前后端交换金额时约定十进制字符串，Vue 上避免把展示金额当作精确浮点数计算。
+**文字**可用 String 保存。`strip()` 去掉两端空白，`isBlank()` 判断空或全是空白。比较内容用 `equals`，`==` 对引用类型比较是不是同一个对象。测试时常量写在左边，例如 `"离心管".equals(title)`，title 为 null 时也会得到 false。
 
-## 动手练习
+**金额**用 BigDecimal 保存精确十进制。先从字符串构造，运算用 add、multiply、subtract。double 表示近似浮点数，避免用 `new BigDecimal(0.1)` 从浮点数字面量构造金额。金额两位是业务约定，舍入模式也应由业务确定。
 
-计算三种采购明细的合计并解释为什么在最终金额阶段舍入。
+![ 原始金额，单价 19.95，字符串构造；业务计算，3 件 × 0.90，BigDecimal 53.865；输出金额，保留两位，HALF_UP → 53.87 ](/figures/day-05.svg)
 
-## 验收
+*小数精度、舍入点和表示格式都属于接口约定。图里只在算出优惠后总额时四舍五入。*
 
-能区分 1.0 与 1.00 的 equals / compareTo 结果，并正确输出两位小数。
+## 跟着做 · 把金额和日期一起打印
+
+<<< ../../examples/basics/Day05Money.java
+
+~~~bash
+java examples/basics/Day05Money.java
+~~~
+
+~~~text
+true
+53.87
+2026-12-28
+2026-12-24T02:00:00Z
+~~~
+
+三件价格 59.85，九折原始结果 53.8650，最后一行金额规则将结果变为 53.87。BigDecimal 是不可变对象，`setScale` 返回新值，必须接住。比较金额的数值用 `compareTo`；`new BigDecimal("1.0").equals(new BigDecimal("1.00"))` 为 false，因为位数不同。
+
+## 日期与时间点怎么选
+
+| 业务字段 | 类型 | 理由 |
+| --- | --- | --- |
+| 希望到货日 | LocalDate | 表示某天，未指定几点或时区 |
+| 提交审批的瞬间 | Instant | 全球唯一时间点，方便排序和审计 |
+| 显示上海当地时间 | ZonedDateTime | 在输出层明确使用 Asia/Shanghai 展示 |
+
+例如 02:00Z 是北京时间同一天 10:00。接口保留 UTC 时间点，页面再按用户时区显示。金额可以用十进制字符串传给 Vue，例如 "53.87"；需要精确相加时，前端应选合适的十进制方式。
+
+## 小练习与答案
+
+给 19.95 报价加三件，再减免 10 元，输出 "49.85"。另外，把 `title` 改为 new String("离心管")，比较 equals 和 == 的输出。
+
+::: details 看答案
+先 `subtotal.subtract(new BigDecimal("10.00"))`，再 `toPlainString()`。字符串内容相同，因此 equals 为 true，而这里新建的对象与字符串常量是不同引用，== 为 false。
+:::
+
+## 下课前自查
+
+能给金额、要求到货日、审批操作时间分别选型，并解释前后端怎样传递。[下一课 · 用断点找错](/lessons/day-06)

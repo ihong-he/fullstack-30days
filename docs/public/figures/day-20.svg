@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 190" role="img" aria-labelledby="title desc">
+  <title id="title">Vue 联调、Vite 代理和跨域</title>
+  <desc id="desc">浏览器请求前端同源的 /api。Vite 开发服务器把请求转发给本地 8081 服务。</desc>
+  <rect width="694" height="190" rx="18" fill="#f8f8f3"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="36" font-size="20" font-weight="700" fill="#172e36">Vue 联调、Vite 代理和跨域</text>
+  <g><rect x="19" y="62" width="200" height="108" rx="14" fill="#e3f1eb"/><text x="119" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#236052">浏览器</text><text x="119" y="125" text-anchor="middle" font-size="16" fill="#243442">访问 Vue :5173</text><text x="119" y="149" text-anchor="middle" font-size="16" fill="#243442">请求相对 /api 路径</text></g>
+  <g><rect x="247" y="62" width="200" height="108" rx="14" fill="#ecedf8"/><text x="347" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#465486">Vite 开发代理</text><text x="347" y="125" text-anchor="middle" font-size="16" fill="#243442">保留 /api 前缀</text><text x="347" y="149" text-anchor="middle" font-size="16" fill="#243442">转发到 127.0.0.1:8081</text></g>
+  <g><rect x="475" y="62" width="200" height="108" rx="14" fill="#faf0db"/><text x="575" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#785916">Spring Boot</text><text x="575" y="125" text-anchor="middle" font-size="16" fill="#243442">Controller 返回 JSON</text><text x="575" y="149" text-anchor="middle" font-size="16" fill="#243442">Vue 渲染列表与错误</text></g>
+  </g>
+  <path d="M222 116h21m-7-6 7 6-7 6m215-6h21m-7-6 7 6-7 6" fill="none" stroke="#53676b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

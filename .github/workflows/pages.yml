@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run docs:build
+      - run: npm run ui:build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/.vitepress/dist
@@ -55,6 +56,10 @@ jobs:
           cache: maven
       - name: Compile Java basics
         run: javac -d /tmp/course-java examples/basics/*.java
+      - name: Test the Maven classroom project
+        run: mvn --batch-mode -f examples/maven-lab/pom.xml verify
+      - name: Test the Web classroom project
+        run: mvn --batch-mode -f examples/web-lab/pom.xml verify
       - name: Test the API against MySQL
         working-directory: examples/procurement-api
         env:
@@ -106,4 +111,11 @@ jobs:
 
           check_page "" "Java 全栈 30 天"
           check_page "lessons/day-01.html" "采购系统启动"
+          check_page "lessons/day-15.html" "Spring Boot 从零启动"
+          check_page "lessons/day-24.html" "JdbcClient"
+          check_page "lessons/day-30.html" "从 Vue 到 MySQL 的结业验收"
           check_page "project/" "采购申请系统"
+          curl --fail --silent --show-error --location \
+            --retry 6 --retry-all-errors --retry-delay 5 \
+            --output "$page_file" "$base_url/figures/day-01.svg"
+          grep -Fq "Java 的起源、环境与第一个程序" "$page_file"

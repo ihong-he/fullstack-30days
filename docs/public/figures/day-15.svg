@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 190" role="img" aria-labelledby="title desc">
+  <title id="title">Spring Boot 从零启动</title>
+  <desc id="desc">JVM 启动 main，Spring 建立对象和路由，内嵌服务器在 8081 接收浏览器请求。</desc>
+  <rect width="694" height="190" rx="18" fill="#f8f8f3"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="36" font-size="20" font-weight="700" fill="#172e36">Spring Boot 从零启动</text>
+  <g><rect x="19" y="62" width="200" height="108" rx="14" fill="#e3f1eb"/><text x="119" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#236052">运行 main</text><text x="119" y="125" text-anchor="middle" font-size="16" fill="#243442">LabApplication</text><text x="119" y="149" text-anchor="middle" font-size="16" fill="#243442">SpringApplication.run</text></g>
+  <g><rect x="247" y="62" width="200" height="108" rx="14" fill="#ecedf8"/><text x="347" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#465486">Spring 装配</text><text x="347" y="125" text-anchor="middle" font-size="16" fill="#243442">扫描 Controller</text><text x="347" y="149" text-anchor="middle" font-size="16" fill="#243442">建立路由映射</text></g>
+  <g><rect x="475" y="62" width="200" height="108" rx="14" fill="#faf0db"/><text x="575" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#785916">HTTP 服务</text><text x="575" y="125" text-anchor="middle" font-size="16" fill="#243442">127.0.0.1:8081</text><text x="575" y="149" text-anchor="middle" font-size="16" fill="#243442">GET /hello</text></g>
+  </g>
+  <path d="M222 116h21m-7-6 7 6-7 6m215-6h21m-7-6 7 6-7 6" fill="none" stroke="#53676b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

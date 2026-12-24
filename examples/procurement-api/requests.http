@@ -1,0 +1,39 @@
+@base = http://127.0.0.1:8080
+# 创建后按响应的 id 更新此值
+@id = 1
+
+### 健康检查
+GET {{base}}/actuator/health
+
+### 创建草稿
+POST {{base}}/api/purchases
+Content-Type: application/json
+
+{"title":"离心管","amount":"39.80"}
+
+### 查看列表与筛选
+GET {{base}}/api/purchases?page=1&size=5&status=DRAFT
+
+### 查看详情
+GET {{base}}/api/purchases/{{id}}
+
+### 提交草稿
+POST {{base}}/api/purchases/{{id}}/transitions
+Content-Type: application/json
+
+{"target":"SUBMITTED"}
+
+### 测试无理由驳回，预期 400
+POST {{base}}/api/purchases/{{id}}/transitions
+Content-Type: application/json
+
+{"target":"REJECTED","reason":""}
+
+### 批准待审批单
+POST {{base}}/api/purchases/{{id}}/transitions
+Content-Type: application/json
+
+{"target":"APPROVED","reason":"预算确认"}
+
+### 查询审批历史
+GET {{base}}/api/purchases/{{id}}/history

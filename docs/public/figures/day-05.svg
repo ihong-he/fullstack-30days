@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 190" role="img" aria-labelledby="title desc">
+  <title id="title">字符串、金额与时间</title>
+  <desc id="desc">小数精度、舍入点和表示格式都属于接口约定。图里只在算出优惠后总额时四舍五入。</desc>
+  <rect width="694" height="190" rx="18" fill="#f8f8f3"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="36" font-size="20" font-weight="700" fill="#172e36">字符串、金额与时间</text>
+  <g><rect x="19" y="62" width="200" height="108" rx="14" fill="#e3f1eb"/><text x="119" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#236052">原始金额</text><text x="119" y="125" text-anchor="middle" font-size="16" fill="#243442">单价 19.95</text><text x="119" y="149" text-anchor="middle" font-size="16" fill="#243442">字符串构造</text></g>
+  <g><rect x="247" y="62" width="200" height="108" rx="14" fill="#ecedf8"/><text x="347" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#465486">业务计算</text><text x="347" y="125" text-anchor="middle" font-size="16" fill="#243442">3 件 × 0.90</text><text x="347" y="149" text-anchor="middle" font-size="16" fill="#243442">BigDecimal 53.865</text></g>
+  <g><rect x="475" y="62" width="200" height="108" rx="14" fill="#faf0db"/><text x="575" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#785916">输出金额</text><text x="575" y="125" text-anchor="middle" font-size="16" fill="#243442">保留两位</text><text x="575" y="149" text-anchor="middle" font-size="16" fill="#243442">HALF_UP → 53.87</text></g>
+  </g>
+  <path d="M222 116h21m-7-6 7 6-7 6m215-6h21m-7-6 7 6-7 6" fill="none" stroke="#53676b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

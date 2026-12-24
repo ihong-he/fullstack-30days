@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 190" role="img" aria-labelledby="title desc">
+  <title id="title">重构采购模型与业务测试</title>
+  <desc id="desc">输入层负责转换文本，领域模型负责有效性和金额运算，测试可以直接调用它。</desc>
+  <rect width="694" height="190" rx="18" fill="#f8f8f3"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="36" font-size="20" font-weight="700" fill="#172e36">重构采购模型与业务测试</text>
+  <g><rect x="19" y="62" width="200" height="108" rx="14" fill="#e3f1eb"/><text x="119" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#236052">输入层</text><text x="119" y="125" text-anchor="middle" font-size="16" fill="#243442">表单或命令行</text><text x="119" y="149" text-anchor="middle" font-size="16" fill="#243442">转换数量与价格</text></g>
+  <g><rect x="247" y="62" width="200" height="108" rx="14" fill="#ecedf8"/><text x="347" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#465486">领域模型</text><text x="347" y="125" text-anchor="middle" font-size="16" fill="#243442">PurchaseOrder + Line</text><text x="347" y="149" text-anchor="middle" font-size="16" fill="#243442">校验并拷贝明细</text></g>
+  <g><rect x="475" y="62" width="200" height="108" rx="14" fill="#faf0db"/><text x="575" y="96" text-anchor="middle" font-size="21" font-weight="700" fill="#785916">业务测试</text><text x="575" y="125" text-anchor="middle" font-size="16" fill="#243442">正常、非法、输入变更</text><text x="575" y="149" text-anchor="middle" font-size="16" fill="#243442">验证 70.35 与不变式</text></g>
+  </g>
+  <path d="M222 116h21m-7-6 7 6-7 6m215-6h21m-7-6 7 6-7 6" fill="none" stroke="#53676b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -6,11 +6,17 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "ui:dev": "vite examples/procurement-ui",
+    "ui:lab": "vite examples/procurement-ui --mode lab",
+    "ui:build": "vite build examples/procurement-ui"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.0",
     "mermaid": "11.12.2",
+    "vite": "5.4.21",
     "vitepress": "1.5.0",
-    "vitepress-plugin-mermaid": "2.0.17"
+    "vitepress-plugin-mermaid": "2.0.17",
+    "vue": "3.5.44"
   }
 }

@@ -1,20 +1,20 @@
 # Java 全栈 30 天
 
-面向已有 Vue、JavaScript 或 TypeScript 开发经验的前端工程师。每天投入 90–120 分钟，从 Java 语法开始，最后交付一个可以用 Vue 联调的采购申请 API。
+[在线课程](https://ihong-he.github.io/fullstack-30days/) · [从第 1 课开始](https://ihong-he.github.io/fullstack-30days/lessons/day-01.html) · [课程源码导航](docs/guide/roadmap.md)
 
-- [在线课程](https://ihong-he.github.io/fullstack-30days/)
-- [30 天路线](docs/guide/roadmap.md)
-- [采购申请实战](docs/project/index.md)
+面向有 JavaScript/Vue 经验、零 Java 基础的开发者。完整 30 节课，从 Java 的起源、代码编译和调试，到完成采购申请企业应用练习。每课有配图、逐步实操、结果验证和练习答案。
 
-## 本地预览
+| 学习目录 | 怎么使用 |
+| --- | --- |
+| `examples/basics` | 用 JDK 21 运行第 1–12 天的单文件示例 |
+| `examples/maven-lab` | 第 13–14 天学习 Maven，执行 `mvn verify` |
+| `examples/web-lab` | 第 15–21 天运行无数据库的课堂 API，端口 8081 |
+| `examples/procurement-api` | 持久化采购应用，端口 8080，需要 MySQL 8.4 |
+| `examples/procurement-ui` | Vue 采购页面，联调两种后端模式 |
+| `docs` | VitePress 课程和结业手册 |
 
-使用 Node.js 22 和 npm。
+## 本地预览和联调
 
-```bash
-npm ci
-npm run docs:dev
-npm run docs:build
-npm run docs:preview
-```
+使用 Node.js 22。先从仓库根目录运行 `npm ci`。运行 `npm run docs:dev` 预览文档。已启动内存课堂服务时，用 `npm run ui:lab` 打开 Vue 页面；已启动 MySQL 版后端时，用 `npm run ui:dev`。完整步骤见 [结业项目手册](docs/project/index.md)。
 
-站点源码位于 `docs/`，Java 示例位于 `examples/`。GitHub Pages 使用 GitHub Actions 发布静态文档，Java API 和 MySQL 按实战页说明运行。
+推送到 main 时 GitHub Actions 会构建站点与 Vue 示例、测试 Java 项目、部署 Pages 并检查公开页面。

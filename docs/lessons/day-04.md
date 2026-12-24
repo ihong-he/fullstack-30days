@@ -1,25 +1,65 @@
 # 第 4 天 · 方法和参数
 
-## 概念与示例
+**学完你能做什么**　写出一个可重复调用的装箱方法，理解参数、返回值、作用域与 Java 的值传递。
 
-方法签名包含方法名和参数类型。重载使用不同的参数列表。一个方法尽量表达一个业务动作，并通过参数接收依赖数据。
 
-```java
-static int boxesNeeded(int count, int capacity) {
-    if (count < 0 || capacity <= 0) {
-        throw new IllegalArgumentException("数量或容量无效");
-    }
-    int fullBoxes = count / capacity;
-    return fullBoxes + (count % capacity == 0 ? 0 : 1);
+## 为什么把代码移出 main
+
+同一条装箱规则可能同时出现在列表预览、打印标签和入库计算中。复制三遍，修一个边界可能漏掉两处。把规则写成一个方法，调用方只需要知道输入什么、会得到什么。
+
+![ 调用方，boxesNeeded(13, 12)，传入件数和容量；装箱规则，整箱 1，另有余数，余下 1 件也要箱；返回给调用方，int 结果为 2，调用方决定如何展示 ](/figures/day-04.svg)
+
+*调用方给出数量和每箱容量，方法用这两个输入按规则计算，最后交回一个整数结果。*
+
+`static int boxesNeeded(int count, int capacity)` 可以顺着读：这是一个从类直接调用的方法，返回 int，名字叫 boxesNeeded，接收两个 int。大括号里的 count、capacity 是形参，调用时的 13、12 是实参。返回 void 的方法只执行动作，例如 main。return 后的结果会交给调用者。
+
+## 跟着做 · 给一件余货也留箱
+
+<<< ../../examples/basics/Day04Boxes.java
+
+~~~bash
+java examples/basics/Day04Boxes.java
+~~~
+
+~~~text
+0 件需要 0 箱
+12 件需要 1 箱
+13 件需要 2 箱
+25 件需要 3 箱
+~~~
+
+先用除法算出能装满的箱数，再看余数。这个步骤比直接把 `count + capacity - 1` 做除法清楚，也避免大整数相加溢出的某些情况。非法容量先抛出异常，可以精确说明问题，而不是让程序执行到除以零。
+
+## 静态方法、实例方法和作用域
+
+今天从 static 的 main 直接调用同类的 static 方法。第 8 天会把规则放进对象，让方法读取这一次采购申请的字段。方法内部声明的 fullBoxes 只在内部可见。外部要取得结果就接住返回值。
+
+Java 按值传递。值是 int 时，形参得到一个整数副本；值是对象引用时，形参得到引用的副本。看这个最小例子：
+
+~~~java
+static void updateFirst(int[] values) {
+    values[0] = 9;
+    values = new int[]{99};
 }
-```
+~~~
 
-把方法放在 `public class Hello` 里，从 `main` 调用。Java 按值传参。对象参数传的是引用的副本，修改对象属性能影响调用方看到的对象，把形参重新赋值则不会替换调用方变量。静态方法属于类，实例方法可以读取当前对象状态。
+若调用方原来有数组 `{1}`，调用后看到第一项变成 9。给局部形参重新赋一个新数组没有改变调用方持有的引用。
 
-## 动手练习
+## 小练习与答案
 
-调用 boxesNeeded(0, 12)、boxesNeeded(12, 12)、boxesNeeded(13, 12)，再传入容量 0。
+新增一个接受单个数量的方法，让默认容量为 12，要求复用原逻辑。分别跑 13 件与容量 0 的情况。
 
-## 验收
+::: details 看答案
 
-前三次得到 0、1、2，非法容量得到一条可读错误。
+~~~java
+static int boxesNeeded(int count) {
+    return boxesNeeded(count, 12);
+}
+~~~
+
+这叫方法重载。方法名相同，参数列表不同。单参 13 得 2，两参 (13, 0) 会触发 IllegalArgumentException。仅修改返回类型无法构成重载。
+:::
+
+## 下课前自查
+
+先说出一个方法的输入、输出和失败规则，再写代码。[下一课 · 精确计算金额](/lessons/day-05)

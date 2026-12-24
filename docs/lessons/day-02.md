@@ -1,30 +1,60 @@
 # 第 2 天 · 类型与变量
 
-## 概念与示例
+**学完你能做什么**　把一个采购表单拆成 Java 变量，算出整箱与余数，理解 Java 与 JS 的几个类型差别。
 
-Java 会在编译时检查变量类型。把 TypeScript 的类型约束当作类比，但 Java 的 `long` 和 `double` 有明确数值语义。
 
-| 需求 | 类型示例 | 注意 |
+## 先从一个表单字段讲起
+
+前端输入框里敲 25，多数情况下先拿到字符串。后端做计算之前，要明确这个字段代表“整数件数”。Java 声明变量的格式是 **类型、名称、初始值**，例如 `int quantity = 25;`。编译器遇到 `quantity = "25";` 会立即报错。它在提醒你补上转换这一步。
+
+![ 表单输入，"25"，String 字符串；转换成数量，Integer.parseInt，int 值 25；计算箱数，25 / 12、25 % 12，整箱 2、余数 1 ](/figures/day-02.svg)
+
+*先拿到字符串，再转换成明确的类型，最后做运算。类型会影响结果，即使看起来是同一个数字。*
+
+| 类型 | 用到它的时候 | 例子 |
 | --- | --- | --- |
-| 数量 | `int quantity = 3;` | 整数除法向零截断 |
-| 主键 | `long id = 1L;` | 给长整数字面量加 `L` |
-| 布尔 | `boolean approved = false;` | `if` 需要布尔表达式 |
-| 描述 | `String title = "试剂";` | String 是引用类型 |
-| 可空整数 | `Integer quantity = null;` | 自动拆箱时可能抛出异常 |
+| byte、short、int、long | 不同范围的整数，常用 int 和 long | 25、3000000000L |
+| float、double | 近似小数，常用 double | 3.14 |
+| char、boolean | 单个 UTF-16 代码单元、真假 | 'A'、true |
+| String | 文本，属于引用类型 | "R-001" |
+| Integer | int 的包装类型，可以为 null | Integer value = null; |
 
-```java
-int quantity = 3;
-System.out.println(10 / quantity);           // 3
-System.out.println((double) 10 / quantity); // 3.333...
-final int MAX_QUANTITY = 1000;
-```
+`long` 的超大整数字面量用 L 后缀。boolean 只能用 true/false，不能像 JS 那样把数字直接放进 if。局部变量用之前要初始化。用 `var quantity = 25;` 也可以，编译器推断的类型仍然是 int。
 
-基本类型八种为 `byte`、`short`、`int`、`long`、`float`、`double`、`char`、`boolean`。局部变量必须先赋值，`var` 由编译器推断类型。字符串转整数用 `Integer.parseInt`，输入错误会抛出 `NumberFormatException`。
+## 跟着做 · 录入一条采购明细
 
-## 动手练习
+在仓库根目录创建或打开 `examples/basics/Day02Types.java`。第一次敲代码时，先写物料和数量两行。确认能输出后，再补主键、布尔表达式和箱数。
 
-读取字符串数量，转换为整数并计算每箱 12 件的整箱数与余数。
+<<< ../../examples/basics/Day02Types.java
 
-## 验收
+~~~bash
+java examples/basics/Day02Types.java
+~~~
 
-输入 25 时输出 2 箱余 1 件，并能说明为何金额改用 BigDecimal。
+~~~text
+物料 R-001，申请 #3000000000
+2 箱，余 1 件
+需要审批：true
+每箱平均：12.5
+~~~
+
+`25 / 12` 两个操作数都是 int，结果是整数 2。`%` 求余数，所以得到 1。把任一操作数转成 double 后，除法才会给小数结果。注意 `(double) (25 / 2)` 会先算出 12，最后得到 12.0，放在除法前后的结果不同。
+
+## 亲手制造两个错误
+
+1. 试试 `int quantity = "25";`。这次是编译错误，编译器没法把文本直接当作 int。
+2. 把解析参数换成 `"abc"`。编译可以通过，执行到那行才抛出 NumberFormatException，因为方法接收到合法的字符串类型，但里面没有十进制整数。换成 `" 25 "` 也会失败，可以用 `strip()` 去掉两端空白。第 11 天会正式学习怎样处理异常。
+
+包装类型在集合中会常见。若代码写 `Integer count = null; int n = count;`，Java 尝试自动拆箱会触发 NullPointerException。拿到可能为空的数据，先决定缺省值还是拒绝请求。
+
+## 小练习与答案
+
+每箱 12 件，输入 36、37、0，预估程序会分别打印几箱余几件。业务想要“包括不满的一箱”，现在的 `/` 能独立完成吗？
+
+::: details 看答案
+36 得 3 箱余 0，37 得 3 箱余 1，0 得 0 箱余 0。仓库订箱子要在余数大于零时再加 1。第 4 天把这条规则提取成方法。
+:::
+
+## 下课前自查
+
+能看出“类型正确”和“值有效”是两层检查，也能解释为什么 25 除以 12 只得到 2。[下一课 · 批量处理明细](/lessons/day-03)

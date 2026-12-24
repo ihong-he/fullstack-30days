@@ -1,55 +1,78 @@
 # 30 天学习路线
 
-这门课面向已经能独立做 Vue 页面和 Axios 联调、刚开始 Java 的工程师。30 天的目标是独立实现并验证一个小型企业应用后端，并能解释代码、数据流和常见错误。建议每天 90–120 分钟，30 分钟阅读和复现，45–60 分钟开发，15–30 分钟验证与记录。
+如果你会写 Vue 表单、列表和 Axios 请求，但没有写过 Java，就从第 1 天开始。课程把熟悉的采购申请分成几次逐渐加深的练习。你先做一个计算器，再学会组织代码，然后写 API，最后串起 Vue、Java 和 MySQL。建议每天安排 90–120 分钟，先自己猜结果，再运行例子核对，最后独立改一段代码。
 
-## 用前端经验理解后端
+## 各阶段需要什么
 
-| 你熟悉的概念 | Java 端的对应知识 |
-| --- | --- |
-| TypeScript 的类型声明 | Java 静态类型、泛型、接口、record |
-| package.json 与 npm 脚本 | Maven POM、依赖与构建生命周期 |
-| Vue Router 与 Axios | Spring MVC 路由、REST 请求和响应 |
-| 表单校验与页面权限 | Jakarta Validation、后端鉴权和数据约束 |
-| 页面列表与详情 | 服务分层、SQL 查询、索引、分页 |
-| 发布前检查 | 单元测试、接口集成测试、配置与可观测性 |
-
-## 每日课表
-
-| 天 | 课程 | 当天产出 |
+| 开始前 | 要准备的工具 | 使用的仓库目录 |
 | --- | --- | --- |
-| 1 | [环境与第一个程序](/lessons/day-01) | 编译并运行 Hello |
-| 2 | [类型与变量](/lessons/day-02) | 数值转换与范围练习 |
-| 3 | [分支、循环与数组](/lessons/day-03) | 数量汇总 |
-| 4 | [方法和参数](/lessons/day-04) | 可复用装箱函数 |
-| 5 | [字符串、金额与时间](/lessons/day-05) | 精确金额计算 |
-| 6 | [调试与边界](/lessons/day-06) | 调试记录与边界样例 |
-| 7 | [命令行采购汇总](/lessons/day-07) | 命令行程序 |
-| 8 | [类、对象与封装](/lessons/day-08) | 采购申请领域模型 |
-| 9 | [接口、继承与多态](/lessons/day-09) | 可替换的通知实现 |
-| 10 | [泛型与集合](/lessons/day-10) | 按 SKU 汇总 |
-| 11 | [异常与资源释放](/lessons/day-11) | 读取文件并处理失败 |
-| 12 | [Lambda、Stream 与 Optional](/lessons/day-12) | 明细过滤与聚合 |
-| 13 | [Maven 与 JUnit](/lessons/day-13) | 构建与状态测试 |
-| 14 | [重构采购模型](/lessons/day-14) | 含模型约束和测试的采购代码 |
-| 15 | [Spring Boot 启动与依赖注入](/lessons/day-15) | JSON Hello 接口 |
-| 16 | [分层与第一个 REST 接口](/lessons/day-16) | 采购详情 API |
-| 17 | [资源设计与 HTTP 状态](/lessons/day-17) | 接口契约与 Location |
-| 18 | [DTO 校验与异常响应](/lessons/day-18) | 可显示到字段的错误 |
-| 19 | [分页、筛选与接口契约](/lessons/day-19) | 可联调列表 API |
-| 20 | [Vue 联调和跨域](/lessons/day-20) | 前端详情与列表联调 |
-| 21 | [接口测试与阶段交付](/lessons/day-21) | MockMvc 验证 |
-| 22 | [建表、约束与 SQL](/lessons/day-22) | 双表及 CRUD |
-| 23 | [关联、索引与执行计划](/lessons/day-23) | JOIN 与 EXPLAIN 记录 |
-| 24 | [JDBC、JdbcClient 与迁移](/lessons/day-24) | 持久化详情和列表 |
-| 25 | [事务、并发与状态更新](/lessons/day-25) | 原子审批操作 |
-| 26 | [审批流程、权限与审计](/lessons/day-26) | 审批历史与授权设计 |
-| 27 | [配置、日志与部署](/lessons/day-27) | 可运行 JAR 与健康检查 |
-| 28 | [幂等、重试与并发验收](/lessons/day-28) | 并发验证与幂等设计 |
-| 29 | [AI 辅助开发与代码审查](/lessons/day-29) | 小范围 PR 与测试记录 |
-| 30 | [全链路验收与交付](/lessons/day-30) | 项目演示和交付说明 |
+| 第 1 天 | JDK 21、IDE 或文本编辑器 | `examples/basics` |
+| 第 13 天 | Maven 3.9 | `examples/maven-lab` |
+| 第 15 天 | JDK 21 和 Maven，服务端口 8081 | `examples/web-lab` |
+| 第 20 天 | Node.js 22 和 npm，可在 Vue 页面联调 | `examples/procurement-ui` |
+| 第 22 天 | Docker Compose 或已有 MySQL 8.4 | `examples/procurement-api`，API 端口 8080 |
 
-## 学习节奏
+安装 Git 后可把源码下载到本地。使用远程仓库里的代码，与网页中展示的片段一致。
 
-每阶段最后一天先完成上一阶段验收，再继续。遇到失败请求，保留请求、响应、日志和最小复现。AI 辅助时给出自己验证过的数据与业务规则，随后逐项核对生成代码的输入、输出和异常路径。
+~~~bash
+git clone https://github.com/ihong-he/fullstack-30days.git
+cd fullstack-30days
+~~~
 
-开始前安装 JDK 21、Maven 3.9、Git 和 IDE。第 22 天用 Docker Compose 启动 MySQL 8.4，也可使用已有本地实例。参考项目可以提前启动，[环境变量和验证命令](/project/)均有说明。
+启动命令默认从仓库根目录开始，课文会明确指出需要切换目录的地方。命令主要使用 macOS/Linux shell，涉及环境变量和 HTTP 请求时也提供了 Windows PowerShell 对应方式。
+
+## 第一阶段 · Java 语言
+
+| 天数 | 主题 | 学习产出 |
+| --- | --- | --- |
+| 1 | [Java 的起源、环境与第一个程序](/lessons/day-01) | 自己编译后运行 Java |
+| 2 | [类型与变量](/lessons/day-02) | 处理数量与数据转换 |
+| 3 | [分支、循环与数组](/lessons/day-03) | 有效、无效数量汇总 |
+| 4 | [方法和参数](/lessons/day-04) | 可复用装箱计算 |
+| 5 | [字符串、金额与时间](/lessons/day-05) | 计算并解释精确金额 |
+| 6 | [调试与边界](/lessons/day-06) | 复现并修复一次越界 |
+| 7 | [命令行采购汇总](/lessons/day-07) | 交付第一份小程序 |
+
+## 第二阶段 · 对象与项目构建
+
+| 天数 | 主题 | 学习产出 |
+| --- | --- | --- |
+| 8 | [类、对象与封装](/lessons/day-08) | 封装采购状态 |
+| 9 | [接口、继承与多态](/lessons/day-09) | 可替换通知实现 |
+| 10 | [泛型与集合](/lessons/day-10) | 按物料编码求和 |
+| 11 | [异常与资源释放](/lessons/day-11) | 读取文件并反馈失败 |
+| 12 | [Lambda、Stream 与 Optional](/lessons/day-12) | 聚合和处理查无结果 |
+| 13 | [Maven 与 JUnit](/lessons/day-13) | 运行、定位测试失败 |
+| 14 | [重构采购模型与业务测试](/lessons/day-14) | 验证金额与数据约束 |
+
+## 第三阶段 · Spring Boot、REST 和 Vue
+
+| 天数 | 主题 | 学习产出 |
+| --- | --- | --- |
+| 15 | [Spring Boot 从零启动](/lessons/day-15) | 第一条 Hello JSON 接口 |
+| 16 | [分层与第一条采购详情接口](/lessons/day-16) | 详情、找不到记录与错误类型 |
+| 17 | [REST 新建与 HTTP 状态](/lessons/day-17) | POST 及 Location |
+| 18 | [DTO 校验与异常](/lessons/day-18) | 表单字段错误回显 |
+| 19 | [分页、筛选与契约](/lessons/day-19) | 设计稳定的列表 |
+| 20 | [Vue 联调与代理](/lessons/day-20) | 让页面连接内存服务 |
+| 21 | [MockMvc 测试](/lessons/day-21) | 自动验证 HTTP 接口 |
+
+## 第四阶段 · MySQL 与结业项目
+
+| 天数 | 主题 | 学习产出 |
+| --- | --- | --- |
+| 22 | [MySQL 启动和 CRUD](/lessons/day-22) | 建表、增查改删 |
+| 23 | [关联、索引与执行计划](/lessons/day-23) | JOIN 和 EXPLAIN |
+| 24 | [JdbcClient 与迁移](/lessons/day-24) | 应用重启后仍可查数据 |
+| 25 | [事务、条件更新与并发](/lessons/day-25) | 审批状态与历史同时写入 |
+| 26 | [审批、授权与审计](/lessons/day-26) | 权限场景与负例 |
+| 27 | [配置、JAR 与部署](/lessons/day-27) | 可执行服务和故障诊断 |
+| 28 | [请求幂等与重试](/lessons/day-28) | 并发验证与幂等方案 |
+| 29 | [AI 辅助开发与代码审查](/lessons/day-29) | 受控的小范围修改和回归 |
+| 30 | [从 Vue 到 MySQL 的结业验收](/lessons/day-30) | 端到端演示和测试证据 |
+
+## 学完一节课的标准
+
+走完每节的跟做练习，再关掉示例独立改一次。命令成功只是一部分，还要能解释输出、重现一条错误并定位它。如果某节依赖前一节的输出，就回到课末自查补上。遇到 AI 给出的解释，拿实际值与请求验证。
+
+[从第 1 课开始](/lessons/day-01) · [打开结业项目手册](/project/)
